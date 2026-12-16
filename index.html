@@ -155,6 +155,17 @@ a{color:inherit}img{display:block}
 .info .go a{font-weight:500;font-size:13px;text-transform:uppercase;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .info .go a:hover{text-decoration:underline}
 .note{color:#8a8a8a;margin-top:18px}
+@media(max-width:700px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .info{padding:10px 10px 12px;gap:5px}
+ .info h3{font-size:14px;line-height:1.2}
+ .info .desc,.info .art,.info .tag span+span{display:none}
+ .info .tag span{padding:2px 6px}
+ .price{gap:6px;flex-wrap:wrap}.price b{font-size:18px}.price s{font-size:12px}
+ .info .go{padding-top:6px}.info .go a{font-size:11px;min-height:36px}
+ .arr{display:none}.count{top:8px;right:8px;padding:2px 6px}
+ .bar{left:8px;right:8px;bottom:8px}
+}
 @media(hover:none),(max-width:700px){.grid{perspective:none}.card{transform-style:flat}.gal,.info{transform:none}}
 .bar2{position:relative;z-index:2}.trip{position:relative;z-index:2}
 @media(max-width:900px){
@@ -319,9 +330,9 @@ const grid=$('#grid');
 grid.innerHTML=P.map(p=>`<article class="card" id="p${p.id}"><div class="gal"><div class="track" tabindex="0" aria-label="Фото: ${p.n}">${Array.from({length:p.k},(_,i)=>`<div class="slide"><img data-k="${p.id}_${i+1}" alt="${p.n}, фото ${i+1}" decoding="async" width="450" height="600"></div>`).join('')}</div>
  <button class="arr prev" aria-label="Предыдущее фото">←</button><button class="arr next" aria-label="Следующее фото">→</button>
  <span class="count tiny">1 / ${p.k}</span><div class="bar">${Array.from({length:p.k},(_,i)=>`<i data-i="${i}"></i>`).join('')}</div></div>
- <div class="info"><div class="tag tiny"><span>Размер ${p.s}</span><span>${p.b==='soft'?'Тканевый':'Жёсткий'}</span><span>${p.c}</span></div><h3>${p.n}</h3><p>${p.d}</p>
+ <div class="info"><div class="tag tiny"><span>Размер ${p.s}</span><span>${p.b==='soft'?'Тканевый':'Жёсткий'}</span><span>${p.c}</span></div><h3>${p.n}</h3><p class="desc">${p.d}</p>
  <div class="price"><b>${fmt(p.p)} ₽</b><s>${fmt(p.o)} ₽</s></div><p class="tiny" style="color:#9a9a9a">★ ${String(p.r).replace('.',',')} · ${fmt(p.rc)} оценок</p>
- <div class="go"><span class="tiny" style="color:#8a8a8a">Арт. ${p.id}</span><a href="${wb(p.id)}">Открыть на WB ↗</a></div></div><span class="glare"></span></article>`).join('');
+ <div class="go"><span class="tiny art" style="color:#8a8a8a">Арт. ${p.id}</span><a href="${wb(p.id)}">Открыть на WB ↗</a></div></div><span class="glare"></span></article>`).join('');
 // lazy photos: first photo when card is near, the rest when the gallery is touched
 const loadImg=img=>{if(!img.src&&img.dataset.k)img.src=SRC(img.dataset.k)};
 const lio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const imgs=e.target.querySelectorAll('img');loadImg(imgs[0]);setTimeout(()=>imgs.forEach(loadImg),600);lio.unobserve(e.target)}}),{rootMargin:'400px 0px'});
