@@ -43,14 +43,37 @@ ring.replaceChildren(floor,cyl);
 const N=items.length,faces=[...cyl.children];let ang=0,base=RM?0:-0.12,vel=base,drag=null,moved=0,R=0;
 const lay=()=>{const cw=Math.min(230,Math.max(140,innerWidth*.16));cyl.style.setProperty('--cw',cw+'px');R=(cw/2)/Math.tan(Math.PI/N)+20;faces.forEach((a,i)=>{a.dataset.a=i*360/N;a.style.transform=`rotateY(${i*360/N}deg) translateZ(${R}px)`})};
 lay();addEventListener('resize',lay);
-let ringOn=false;new IntersectionObserver(e=>{ringOn=e[0].isIntersecting;if(ringOn)requestAnimationFrame(spin)}).observe(ring);
 const dims=faces.map(a=>a.querySelector('.dim'));
-const spin=()=>{if(!ringOn)return;if(!drag){ang+=vel;vel+=(base-vel)*.035}cyl.style.transform=`translateZ(${-R}px) rotateX(-7deg) rotateY(${ang}deg)`;
- faces.forEach((a,i)=>{const d=Math.abs(((+a.dataset.a+ang)%360+540)%360-180);dims[i].style.opacity=Math.min(.72,d/180*.9)});requestAnimationFrame(spin)};
+let previousTime;
+const spin=time=>{
+ const frames=previousTime===undefined?1:Math.min(3,(time-previousTime)*.06);
+ previousTime=time;
+ if(!drag){
+  ang+=vel*frames;
+  vel=base+(vel-base)*Math.pow(.965,frames);
+ }
+ cyl.style.transform=`translateZ(${-R}px) rotateX(-7deg) rotateY(${ang}deg)`;
+ faces.forEach((face,i)=>{
+  const distance=Math.abs(((+face.dataset.a+ang)%360+540)%360-180);
+  dims[i].style.opacity=Math.min(.72,distance/180*.9);
+ });
+};
+let spinFrame;
+function rotateRing(time){
+ spin(time);
+ spinFrame=requestAnimationFrame(rotateRing);
+}
+new IntersectionObserver(([entry])=>{
+ cancelAnimationFrame(spinFrame);
+ previousTime=undefined;
+ if(entry.isIntersecting)spinFrame=requestAnimationFrame(RM?spin:rotateRing);
+}).observe(ring);
+if(RM)addEventListener('resize',()=>spin(performance.now()));
+ring.addEventListener('pointercancel',()=>{drag=null;vel=base});
 ring.addEventListener('pointerdown',e=>{drag={x:e.clientX,a:ang};moved=0;ring.setPointerCapture(e.pointerId)});
-ring.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;moved=Math.max(moved,Math.abs(dx));const na=drag.a+dx*.25;vel=na-ang;ang=na});
+ring.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;moved=Math.max(moved,Math.abs(dx));const na=drag.a+dx*.25;vel=RM?0:na-ang;ang=na;if(RM)spin(performance.now())});
 ring.addEventListener('pointerup',e=>{const was=drag;drag=null;if(was&&moved<6){ring.releasePointerCapture(e.pointerId);const hit=document.elementFromPoint(e.clientX,e.clientY)?.closest('a');const href=hit&&hit.getAttribute('href');if(href&&/^#p\d+$/.test(href))document.getElementById(href.slice(1))?.scrollIntoView({behavior:RM?'auto':'smooth'})}});
-ring.addEventListener('click',e=>e.preventDefault());
+ring.addEventListener('click',e=>{if(e.detail) e.preventDefault()});
 
 const grid=$('#grid');
 for(const p of P){
@@ -152,7 +175,6 @@ const hp=$('#heroPh'),stage=$('#stage'),word=$('.word.front');let px=0,py=0;
 const cut=()=>{const s=stage.getBoundingClientRect(),h=hp.getBoundingClientRect(),c=Math.max(0,(h.left-s.left)/s.width*100);word.style.setProperty('--cut',c.toFixed(2)+'%')};
 const place=()=>{hp.style.top=(parseFloat(getComputedStyle($('.word')).top)+$('.word').offsetHeight*.25)+'px'};place();addEventListener('resize',()=>{place();cut()});cut();
 if(!RM){addEventListener('pointermove',e=>{px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5},{passive:true});
- addEventListener('deviceorientation',e=>{if(e.gamma!=null){px=clamp(e.gamma/40,-.5,.5);py=clamp((e.beta-45)/60,-.5,.5)}},{passive:true});
  let heroOn=true;new IntersectionObserver(e=>{heroOn=e[0].isIntersecting;if(heroOn)requestAnimationFrame(loop)}).observe(stage);
  const loop=t=>{if(!heroOn)return;const k=t/1000,sy=scrollY;hp.style.transform=`translateY(${Math.sin(k*1.1)*8-sy*.12}px) rotateY(${px*30+Math.sin(k*.7)*6}deg) rotateX(${-py*14}deg) rotateZ(${Math.sin(k*.5)*1.5}deg)`;requestAnimationFrame(loop)}}
 const openP=()=>{if(location.hash==='#privacy'){const d=$('#privacyBox');if(d)d.open=true}};addEventListener('hashchange',openP);openP();$('#plink').addEventListener('click',()=>{$('#privacyBox').open=true});
