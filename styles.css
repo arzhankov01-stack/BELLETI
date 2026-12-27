@@ -250,26 +250,41 @@ footer b{font-weight:900;font-size:clamp(40px,9vw,120px);letter-spacing:-.06em;l
  mix-blend-mode:difference;
  display:flex;
  justify-content:space-between;
- align-items:center;
+ align-items:flex-start;
+ overflow:hidden;
  padding-inline:clamp(2px,.55vw,8px);
 }
 .brand-edges span{
- writing-mode:vertical-rl;
+ display:flex;
+ flex-direction:column;
  font-size:clamp(10px,1.3vw,16px);
  line-height:1;
  font-weight:900;
- letter-spacing:.28em;
+ letter-spacing:.22em;
+ animation:edgeScroll 75s linear infinite;
+}
+.brand-edges span:last-child{animation-direction:reverse}
+.brand-edges span::before,.brand-edges span::after{
+ content:"BELLETTI  ·  BELLETTI  ·  BELLETTI  ·  BELLETTI  ·  BELLETTI  ·  BELLETTI  ·  BELLETTI  ·  BELLETTI  ·  BELLETTI  ·  BELLETTI  ·  BELLETTI  ·  BELLETTI  ·  ";
+ white-space:pre;
+ writing-mode:vertical-rl;
+ text-orientation:sideways;
  color:transparent;
- background:linear-gradient(165deg,#777 35%,#bdbdbd 45%,white 50%,#bdbdbd 55%,#777 65%);
- background-size:100% 320%;
+ background:linear-gradient(165deg,#777 28%,#bdbdbd 43%,white 50%,#bdbdbd 57%,#777 72%);
+ background-size:100% 24em;
+ -webkit-background-clip:text;
  background-clip:text;
- animation:silverPass 6s ease-in-out infinite;
+ animation:silverPass 4s linear infinite;
 }
-.brand-edges span:first-child{transform:rotate(180deg)}
-.brand-edges span:last-child{animation-delay:-.7s}
-@keyframes silverPass{
- 0%,12%{background-position:0 100%;translate:0 0}
- 58%,100%{background-position:0 0;translate:0 0}
- 35%{translate:0 -6px}
-}
+.brand-edges span:first-child::before,.brand-edges span:first-child::after{transform:rotate(180deg)}
+@keyframes edgeScroll{to{transform:translateY(-50%)}}
+@keyframes silverPass{to{background-position:0 24em}}
 @media (forced-colors:active){.brand-edges{display:none}}
+@media(max-width:820px){
+ .nav{padding-inline:16px}
+}
+@media(max-width:370px){
+ .nav,.nav nav{gap:4px}
+ .nav a{padding-inline:2px}
+ .nav b{font-size:14px}
+}
