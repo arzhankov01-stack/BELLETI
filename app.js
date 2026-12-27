@@ -108,7 +108,7 @@ for(const p of P){
   el('p',{class:'tiny rate',text:rateText}),
   el('div',{class:'go'},[
    el('span',{class:'tiny art',text:'Арт. '+id}),
-   el('a',{href:wb(id),target:'_blank',rel:'noopener noreferrer',text:'Открыть на WB ↗'})
+   el('a',{href:wb(id),target:'_blank',rel:'noopener noreferrer',text:'Открыть на ВБ ↗'})
   ])
  ]);
  grid.append(el('article',{class:'card reveal',id:'p'+id},[gal,info,el('span',{class:'glare'})]));
@@ -171,9 +171,8 @@ const sheet=o=>{side.classList.toggle('open',o);shade.classList.toggle('open',o)
 openF.onclick=()=>sheet(true);$('#closeF').onclick=()=>sheet(false);shade.onclick=()=>sheet(false);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&side.classList.contains('open')){sheet(false);openF.focus()}});
 apply();
-const hp=$('#heroPh'),stage=$('#stage'),word=$('.word.front');let px=0,py=0;
-const cut=()=>{const s=stage.getBoundingClientRect(),h=hp.getBoundingClientRect(),c=Math.max(0,(h.left-s.left)/s.width*100);word.style.setProperty('--cut',c.toFixed(2)+'%')};
-const place=()=>{hp.style.top=(parseFloat(getComputedStyle($('.word')).top)+$('.word').offsetHeight*.25)+'px'};place();addEventListener('resize',()=>{place();cut()});cut();
+const hp=$('#heroPh'),stage=$('#stage');let px=0,py=0;
+const place=()=>{hp.style.top=(Math.max(90,parseFloat(getComputedStyle($('.word')).top))+$('.word').offsetHeight*.25)+'px'};place();addEventListener('resize',place);
 if(!RM){addEventListener('pointermove',e=>{px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5},{passive:true});
  let heroOn=true;new IntersectionObserver(e=>{heroOn=e[0].isIntersecting;if(heroOn)requestAnimationFrame(loop)}).observe(stage);
  const loop=t=>{if(!heroOn)return;const k=t/1000,sy=scrollY;hp.style.transform=`translateY(${Math.sin(k*1.1)*8-sy*.12}px) rotateY(${px*30+Math.sin(k*.7)*6}deg) rotateX(${-py*14}deg) rotateZ(${Math.sin(k*.5)*1.5}deg)`;requestAnimationFrame(loop)}}
