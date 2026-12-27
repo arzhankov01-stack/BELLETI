@@ -6,6 +6,8 @@
 <title>BELLETTI — чемоданы S, M и L на Wildberries</title>
 <meta name="description" content="BELLETTI: чемоданы с жёстким корпусом и тканевые модели от ручной клади S до большого L. Усиленные углы, тихие колёса, продажа на Wildberries.">
 <meta name="theme-color" content="#1b1b1b">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <link rel="canonical" href="https://arzhankov01-stack.github.io/BELLETI/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -25,77 +27,11 @@
 <link rel="preload" href="fonts/inter-tight-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="imgw/hero.webp" as="image">
-<script>document.documentElement.classList.add('js')</script>
-<style>
-@font-face{font-family:"Inter Tight";font-style:normal;font-weight:300 900;font-display:swap;src:url("fonts/inter-tight-cyrillic-ext.woff2") format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
-@font-face{font-family:"Inter Tight";font-style:normal;font-weight:300 900;font-display:swap;src:url("fonts/inter-tight-cyrillic.woff2") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Inter Tight";font-style:normal;font-weight:300 900;font-display:swap;src:url("fonts/inter-tight-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"Inter Tight";font-style:normal;font-weight:300 900;font-display:swap;src:url("fonts/inter-tight-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-:root{color-scheme:light;--grey:#b4b4b4;--ink:#141414;--dark:#1b1b1b;--card:#242424;--white:#f4f4f2}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:20px}
-body{margin:0;background:var(--dark);color:var(--white);font:16px/1.5 "Inter Tight",Inter,"Helvetica Neue",Arial,system-ui,sans-serif;overflow-x:clip}
-body.lock{overflow:hidden}
-a{color:inherit}img{display:block}
-.tiny{font-size:11px;line-height:1.25;text-transform:uppercase;letter-spacing:.01em}
-.wrap{max-width:1400px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
-.skip{position:absolute;left:12px;top:-40px;background:#fff;color:#111;padding:8px 12px;z-index:80}
-.skip:focus{top:12px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js"></script>
 </head>
 <body>
 <a class="skip" href="#catalog">К каталогу</a>
-<style>
-.hero{background:var(--grey);color:var(--ink);position:relative;overflow:hidden}
-.nav{display:flex;align-items:center;gap:12px 28px;flex-wrap:nowrap;padding:14px clamp(16px,3vw,32px);position:relative;z-index:5}
-.nav b{font-weight:900;font-size:18px;letter-spacing:-.02em;margin-right:auto;flex:none}
-.nav nav{display:flex;gap:4px 22px;flex-wrap:nowrap;align-items:center}
-.nav a{text-decoration:none;font-size:12px;text-transform:uppercase;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;padding:0 2px}
-.nav a:hover{text-decoration:underline}
-.nav .wb-short{display:none}
-.stage{position:relative;height:clamp(600px,64vw,900px)}
-.word{position:absolute;left:0;right:0;top:clamp(90px,11vw,170px);text-align:center;font-weight:900;font-size:clamp(62px,17.2vw,300px);line-height:.8;letter-spacing:-.065em;color:#6a6a6a;white-space:nowrap;margin:0;user-select:none}
-.word.front{color:#fff;clip-path:inset(0 var(--cut,36%) 0 var(--cut,36%));z-index:3;pointer-events:none}
-.heroWrap{position:absolute;inset:0;perspective:1300px;z-index:2;pointer-events:none}
-.heroPh{position:absolute;left:50%;top:0;width:clamp(260px,31vw,470px);aspect-ratio:3/4;margin-left:calc(clamp(260px,31vw,470px)/-2);transform-style:preserve-3d;will-change:transform}
-.heroIn{width:100%;height:100%}
-.heroPh img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;box-shadow:0 50px 80px #0006}
-.heroText{position:absolute;left:clamp(16px,3vw,32px);bottom:clamp(24px,4vw,50px);width:min(320px,calc(100% - 32px));z-index:4;display:grid;gap:12px;background:#f4f4f2;padding:16px;box-shadow:0 20px 50px #0003}
-.heroText .btn{background:#141414;color:#fff}.heroText .btn:hover{background:#000}
-.btn{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:0 22px;background:#fff;color:#111;border:0;font:500 12px/1 "Inter Tight",Inter,"Helvetica Neue",Arial,sans-serif;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .25s,color .25s,transform .25s,box-shadow .25s}
-.btn:hover{background:#111;color:#fff}
-.btn:focus-visible,.arr:focus-visible,.filters button:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.heroText .btn:focus-visible{outline-color:#141414}
-.heroText p{margin:0;text-align:left;color:#1d1d1d;font-size:12px;line-height:1.4}
-.thumbL,.thumbR{position:absolute;z-index:4;width:clamp(84px,9vw,120px);overflow:hidden;box-shadow:0 10px 30px #0003}
-.thumbL{left:clamp(16px,3vw,32px);bottom:clamp(60px,8vw,100px);aspect-ratio:1.3}
-.thumbR{right:clamp(16px,3vw,32px);bottom:clamp(60px,8vw,100px);aspect-ratio:.95}
-.thumbL img,.thumbR img{width:100%;height:100%;object-fit:cover}
-.sideNote{position:absolute;right:clamp(16px,3vw,32px);bottom:clamp(220px,21vw,280px);width:min(190px,40vw);text-align:right;z-index:4}
-@media(max-width:820px){
- .nav{gap:8px;padding:8px 12px}
- .nav b{font-size:16px}
- .nav nav{gap:0 10px}
- .nav a{font-size:11px;padding:0 4px}
- .nav .wb-full{display:none}
- .nav .wb-short{display:inline}
-}
-@media(max-width:700px){
- .heroText{left:16px;right:16px;width:auto;bottom:16px}
- .sideNote,.thumbL,.thumbR{display:none}
-}
-@media (prefers-reduced-motion:no-preference){
- .hero .word{animation:heroWord .9s cubic-bezier(.2,.7,.2,1) both}
- .heroIn{animation:heroPhoto 1s cubic-bezier(.2,.7,.2,1) .08s both}
- .heroText,.sideNote{animation:heroRise .8s cubic-bezier(.2,.7,.2,1) .18s both}
- .btn:hover{transform:translateY(-1px)}
- .btn:active{transform:translateY(0)}
-}
-@keyframes heroWord{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@keyframes heroPhoto{from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:none}}
-@keyframes heroRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-</style>
 <header class="hero">
  <div class="nav"><b>BELLETTI</b>
   <nav aria-label="Разделы"><a href="#catalog">Каталог</a><a href="#about">О бренде</a><a href="#contacts">Контакты</a></nav>
@@ -111,135 +47,20 @@ a{color:inherit}img{display:block}
 </header>
 
 <main>
-<style>
-.armor{background:var(--dark);position:relative;padding:clamp(40px,6vw,80px) 0 clamp(40px,5vw,70px);overflow:hidden}
-.corner{width:22px;height:22px;background:linear-gradient(#fff,#fff) 0 0/8px 2px,linear-gradient(#fff,#fff) 0 0/2px 8px,linear-gradient(#fff,#fff) 100% 0/8px 2px,linear-gradient(#fff,#fff) 100% 0/2px 8px,linear-gradient(#fff,#fff) 0 100%/8px 2px,linear-gradient(#fff,#fff) 0 100%/2px 8px,linear-gradient(#fff,#fff) 100% 100%/8px 2px,linear-gradient(#fff,#fff) 100% 100%/2px 8px;background-repeat:no-repeat;flex:none}
-.armor .top{display:flex;justify-content:space-between;align-items:flex-start}
-.armor h2{margin:clamp(20px,4vw,40px) auto clamp(30px,5vw,60px);text-align:center;font-weight:900;font-size:clamp(40px,8.6vw,124px);line-height:.9;letter-spacing:-.05em;max-width:11ch;position:relative;z-index:1}
-.armor .notes{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:28px}
-.armor .notes p{margin:0;max-width:240px;color:#cfcfcf}
-</style>
 <section class="armor" id="about">
  <div class="wrap">
-  <div class="top"><div class="corner" aria-hidden="true"></div><p class="tiny" style="text-align:right;margin:0">Сделан<br>для дороги,<br>не для полки.</p></div>
+  <div class="top"><div class="corner" aria-hidden="true"></div><p class="tiny note-right">Сделан<br>для дороги,<br>не для полки.</p></div>
   <h2 class="reveal">МЫ ДЕЛАЕМ БРОНЮ ДЛЯ ВЕЩЕЙ.</h2>
   <div class="notes"><p class="tiny reveal">Усиленные углы с ударопоглощающими бамперами принимают удар на ленте багажа на себя.</p><p class="tiny reveal">Колёса с поворотом на 360°, телескопическая ручка и кодовый замок: всё, что нужно в пути, и ничего лишнего.</p></div>
  </div>
 </section>
 
-<style>
-.drop{background:var(--dark);padding:10px 0 clamp(50px,6vw,90px);overflow:hidden}
-.ring{height:clamp(420px,48vw,600px);perspective:1500px;perspective-origin:50% 35%;display:grid;place-items:center;cursor:grab;touch-action:pan-y;user-select:none;overflow:hidden;position:relative}
-.ring:active{cursor:grabbing}
-.cyl{position:relative;width:var(--cw,200px);aspect-ratio:3/4;transform-style:preserve-3d}
-.cyl a{position:absolute;inset:0;display:block;backface-visibility:hidden;box-shadow:0 30px 60px #0009;-webkit-user-drag:none}
-.cyl img{width:100%;height:100%;object-fit:cover;pointer-events:none}
-.cyl .dim{position:absolute;inset:0;background:#000;pointer-events:none}
-.ring .floor{position:absolute;bottom:4%;left:20%;right:20%;height:40px;background:radial-gradient(closest-side,#0009,transparent)}
-.drop .row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
-.drop h3{margin:0;font-weight:800;font-size:clamp(30px,4vw,52px);line-height:1.02;letter-spacing:-.03em;color:#cfcfcf}
-.drop .cta{display:grid;gap:10px;width:min(320px,100%)}
-.drop .cta p{margin:0;color:#bdbdbd}
-</style>
 <section class="drop" aria-label="Коллекция">
  <div class="ring" id="ring" aria-label="Коллекция, крути барабан"></div>
  <div class="wrap row"><h3 class="reveal">КОЛЛЕКЦИЯ:<br>ВЫБЕРИ СВОЙ<br>РАЗМЕР</h3>
   <div class="cta"><a class="btn" href="#catalog">Весь каталог</a><p class="tiny">Ручная кладь S, средний M, большой L. Крути барабан, нажми на чемодан, чтобы открыть его карточку.</p></div></div>
 </section>
 
-<style>
-.cat{background:#121212;padding:clamp(44px,5vw,72px) 0 clamp(36px,4vw,56px)}
-.cat .head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
-.cat h2{margin:0;font-weight:900;font-size:clamp(36px,6vw,84px);line-height:.92;letter-spacing:-.05em}
-.trip{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
-.trip span{color:#9a9a9a;align-self:center;margin-right:4px}
-.chip{min-height:44px;padding:0 16px;background:transparent;color:#fff;border:1px solid #555;font:500 13px "Inter Tight",Inter,"Helvetica Neue",Arial,sans-serif;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s}
-.chip[aria-pressed=true],.chip:hover{background:#fff;color:#111;border-color:#fff}
-.chip:focus-visible,.fbtn:focus-visible,.sort:focus-visible,.f input:focus-visible+span{outline:2px solid #fff;outline-offset:3px}
-.lay{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
-.side{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;scrollbar-width:thin}
-.f{border-top:1px solid #333;padding:14px 0}
-.f h3{margin:0 0 10px;font-size:13px;font-weight:800;text-transform:uppercase}
-.f label{display:flex;align-items:center;gap:10px;min-height:36px;cursor:pointer;font-size:15px;color:#ddd}
-.f input{position:absolute;opacity:0;width:1px;height:1px}
-.f label span{width:20px;height:20px;border:1.5px solid #777;flex:none;display:grid;place-items:center;transition:.15s}
-.f input:checked+span{background:#fff;border-color:#fff}
-.f input:checked+span::after{content:"";width:10px;height:6px;border:2px solid #111;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
-.f label em{font-style:normal;color:#777;margin-left:auto;font-size:13px}
-.f label.off{opacity:.4}
-.dot{width:14px;height:14px;border-radius:50%;flex:none;border:1px solid #555}
-.reset{margin-top:12px;width:100%}
-.bar2{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
-.found{color:#bdbdbd;font-size:14px}
-.sort{min-height:44px;background:#1f1f1f;color:#fff;border:1px solid #444;padding:0 12px;font:500 14px "Inter Tight",Inter,"Helvetica Neue",Arial,sans-serif}
-.fbtn{display:none}
-.sheetHead{display:none}
-.empty{border:1px dashed #444;padding:30px;text-align:center;color:#bdbdbd}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:clamp(14px,2vw,22px)}
-.card{background:var(--card);display:flex;flex-direction:column;transition:transform .28s ease-out,box-shadow .28s ease;position:relative}
-.card[hidden]{display:none}
-.card .glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),#ffffff26,transparent 45%);opacity:0;transition:opacity .3s;z-index:3}
-.card:hover .glare{opacity:1}
-.gal{position:relative;overflow:hidden;background:#111}
-.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:3/4;overscroll-behavior-x:contain}
-.track::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;scroll-snap-align:center;perspective:900px;overflow:hidden;background:#0c0c0c}
-.slide img{width:100%;height:100%;object-fit:cover;background:#222;transition:opacity .35s ease}
-.arr{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border:0;border-radius:50%;background:#ffffffe6;color:#111;font-size:18px;cursor:pointer;opacity:0;transition:opacity .25s,transform .25s;z-index:2}
-.gal:hover .arr,.arr:focus-visible{opacity:1}
-@media(hover:none){.arr{opacity:.9;width:36px;height:36px;font-size:16px}}
-.arr:hover{transform:scale(1.08)}
-.prev{left:10px}.next{right:10px}
-.bar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:4px;z-index:2}
-.bar i{flex:1;height:3px;background:#ffffff40;overflow:hidden;cursor:pointer}
-.bar i::after{content:"";display:block;height:100%;width:var(--p,0%);background:#fff}
-.count{position:absolute;top:12px;right:12px;background:#111c;padding:4px 8px;z-index:2}
-.info{padding:16px 16px 18px;display:grid;gap:8px;flex:1}
-.info .tag{display:flex;gap:6px;flex-wrap:wrap}
-.info .tag span{border:1px solid #555;padding:3px 8px}
-.info h3{margin:0;font-weight:800;font-size:20px;line-height:1.12;letter-spacing:-.03em}
-.info .name{margin:0;color:#cfcfcf;font-size:13px;line-height:1.3}
-.info p{margin:0;color:#bdbdbd;font-size:14px}
-.price{display:flex;align-items:baseline;gap:10px}
-.price b{font-weight:900;font-size:26px;letter-spacing:-.02em}
-.price s{color:#8a8a8a;font-size:14px}
-.info .go{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #3a3a3a;padding-top:12px}
-.info .go a{font-weight:500;font-size:13px;text-transform:uppercase;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-.info .go a:hover{text-decoration:underline}
-.note{color:#8a8a8a;margin-top:18px}
-@media(max-width:700px){
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .info{padding:10px 10px 12px;gap:5px}
- .info h3{font-size:15px;line-height:1.15}
- .info .name{font-size:11px}
- .info .desc{font-size:12px;line-height:1.35}
- .info .tag span{padding:2px 6px;font-size:10px}
- .price{gap:6px;flex-wrap:wrap}.price b{font-size:18px}.price s{font-size:12px}
- .info .go{padding-top:6px;flex-wrap:wrap}.info .go a{font-size:11px;min-height:40px}
- .count{top:8px;right:8px;padding:2px 6px}
- .bar{left:8px;right:8px;bottom:8px}
- .arr{display:inline-flex;align-items:center;justify-content:center}
-}
-@media(hover:none),(max-width:700px){.grid{perspective:none}.card{transform-style:flat}.gal,.info{transform:none}}
-.bar2{position:relative;z-index:2}.trip{position:relative;z-index:2}
-@media(max-width:900px){
- .lay{grid-template-columns:minmax(0,1fr)}
- .fbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;background:#fff;color:#111;border:0;font:800 14px "Inter Tight",Inter,"Helvetica Neue",Arial,sans-serif;cursor:pointer}
- .side{position:fixed;inset:auto 0 0 0;top:auto;max-height:82vh;background:#161616;z-index:50;padding:0 18px 18px;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.7,.2,1);border-top:1px solid #333;box-shadow:0 -20px 60px #000a}
- .side.open{transform:none}
- .sheetHead{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#161616;padding:14px 0 8px;z-index:1}
- .sheetHead b{font-size:18px}
- .shade{position:fixed;inset:0;background:#0008;z-index:49;opacity:0;pointer-events:none;transition:opacity .3s}
- .shade.open{opacity:1;pointer-events:auto}
-}
-@media (prefers-reduced-motion:no-preference){
- .chip:active,.fbtn:active{transform:scale(.98)}
- .card:hover{box-shadow:0 16px 36px #0007}
- .js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
- .js .reveal.in{opacity:1;transform:none}
- .js .card.reveal{transform:translateY(28px)}
-}
-</style>
 <section class="cat" id="catalog">
  <div class="wrap">
   <div class="head"><h2 class="reveal">КАТАЛОГ</h2></div>
@@ -252,9 +73,9 @@ a{color:inherit}img{display:block}
    </aside>
    <div>
     <div class="bar2"><button class="fbtn" id="openF" type="button" aria-expanded="false" aria-controls="side">Фильтры <span id="fcount"></span></button><span class="found" id="found"></span>
-     <label class="tiny" style="display:flex;align-items:center;gap:8px">Сортировка <select class="sort" id="sort"><option value="pop">Популярные</option><option value="cheap">Сначала дешевле</option><option value="exp">Сначала дороже</option><option value="rate">По рейтингу</option><option value="light">Сначала лёгкие</option></select></label></div>
+     <label class="tiny sortlab">Сортировка <select class="sort" id="sort"><option value="pop">Популярные</option><option value="cheap">Сначала дешевле</option><option value="exp">Сначала дороже</option><option value="rate">По рейтингу</option><option value="light">Сначала лёгкие</option></select></label></div>
     <div class="grid" id="grid"></div>
-    <div class="empty" id="empty" hidden>Под такие параметры чемоданов нет. <button class="chip" id="reset2" type="button" style="margin-left:8px">Сбросить</button></div>
+    <div class="empty" id="empty" hidden>Под такие параметры чемоданов нет. <button class="chip reset2" id="reset2" type="button">Сбросить</button></div>
     <noscript>
      <div class="grid" id="noscript-catalog">
       <article class="card"><div class="gal"><img src="imgw/216817466_1.webp" alt="Чемодан размер S, ручная кладь, усиленные углы" width="450" height="600"></div><div class="info"><div class="tag tiny"><span>Размер S</span><span>Жёсткий</span><span>Синий / коричневый</span></div><h3>S · синий, углы</h3><p class="name">Чемодан размер S, ручная кладь, усиленные углы</p><p class="desc">54 × 34 × 20 см, 2,2 кг. Подходит под ручную кладь большинства авиакомпаний.</p><div class="price"><b>3 915 ₽</b><s>15 000 ₽</s></div><div class="go"><span class="tiny art">Арт. 216817466</span><a href="https://www.wildberries.ru/catalog/216817466/detail.aspx" target="_blank" rel="noopener noreferrer">Открыть на WB ↗</a></div></div></article>
@@ -273,34 +94,14 @@ a{color:inherit}img{display:block}
  </div>
 </section>
 
-<style>
-.mani{background:var(--dark);padding:clamp(36px,5vw,72px) 0 clamp(48px,6vw,96px)}
-.mani .top{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;margin-bottom:clamp(24px,4vw,48px)}
-.mani .top div{display:flex;gap:8px;align-items:flex-end}
-.mani .top div span{width:56px;height:56px;overflow:hidden;display:block}
-.mani .top img{width:100%;height:100%;object-fit:cover}
-.big{font-weight:300;font-size:clamp(26px,3.8vw,52px);line-height:1.08;letter-spacing:-.03em;max-width:17ch;margin:0 auto;text-align:right}
-.big em{font-style:normal;color:#7d7d7d}
-.list{margin:clamp(32px,5vw,64px) auto 0;width:max-content;max-width:100%;color:#cfcfcf}
-</style>
 <section class="mani" aria-label="Манифест">
  <div class="wrap">
-  <div class="top"><div><span><img src="imgw/1094978286_3_t.webp" alt="" loading="lazy" decoding="async"></span><span><img src="imgw/1298507436_3_t.webp" alt="" loading="lazy" decoding="async"></span><p class="tiny" style="margin:0 0 0 6px">Багаж<br>BELLETTI</p></div><p class="tiny" style="margin:0;color:#9a9a9a">Жёсткий корпус<br>и ткань<br>для любых маршрутов</p><div class="corner" aria-hidden="true"></div></div>
+  <div class="top"><div><span><img src="imgw/1094978286_3_t.webp" alt="" loading="lazy" decoding="async"></span><span><img src="imgw/1298507436_3_t.webp" alt="" loading="lazy" decoding="async"></span><p class="tiny mani-label">Багаж<br>BELLETTI</p></div><p class="tiny mani-note">Жёсткий корпус<br>и ткань<br>для любых маршрутов</p><div class="corner" aria-hidden="true"></div></div>
   <p class="big reveal">мы превращаем простой чемодан в вещь, которой не страшен багажный конвейер. <em>каждая модель начинается с корпуса,</em> который держит форму, и колёс, которые не спорят с дорогой</p>
   <p class="list tiny reveal">Ручная кладь S<br>Средний размер M<br>Большой размер L<br>Усиленные углы</p>
  </div>
 </section>
 
-<style>
-.cont{background:var(--grey);color:var(--ink);padding:clamp(50px,7vw,100px) 0}
-.cont h2{margin:0 0 clamp(24px,4vw,40px);font-weight:900;font-size:clamp(36px,6vw,84px);line-height:.92;letter-spacing:-.05em}
-.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(18px,3vw,36px)}
-.cgrid div{border-top:2px solid #141414;padding-top:12px}
-.cgrid p{margin:6px 0 0;font-size:17px;line-height:1.4}
-.cgrid a{font-weight:800;text-decoration:none}.cgrid a:hover{text-decoration:underline}
-.cont .small{margin-top:clamp(24px,4vw,40px);font-size:13px;color:#2a2a2a;max-width:70ch}
-.cont .btn:focus-visible,.cont a:focus-visible{outline:2px solid #141414;outline-offset:3px}
-</style>
 <section class="cont" id="contacts">
  <div class="wrap">
   <h2 class="reveal">КОНТАКТЫ</h2>
@@ -316,17 +117,6 @@ a{color:inherit}img{display:block}
  </div>
 </section>
 
-<style>
-.legal{background:#121212;padding:clamp(40px,5vw,70px) 0;color:#cfcfcf}
-.legal details{border-top:1px solid #333;border-bottom:1px solid #333}
-.legal summary{cursor:pointer;min-height:56px;display:flex;align-items:center;font-weight:800;font-size:18px;color:#fff;list-style:none}
-.legal summary::after{content:"+";margin-left:auto;font-size:24px;font-weight:300}
-.legal details[open] summary::after{content:"−"}
-.legal summary:focus-visible{outline:2px solid #fff;outline-offset:4px}
-.legal .txt{max-width:75ch;padding:0 0 24px;font-size:15px}
-.legal .txt h3{font-size:15px;color:#fff;margin:20px 0 6px}
-.legal .txt p,.legal .txt li{margin:0 0 8px}
-</style>
 <section class="legal" id="privacy">
  <div class="wrap">
   <details id="privacyBox"><summary>Политика обработки персональных данных</summary>
@@ -348,120 +138,13 @@ a{color:inherit}img{display:block}
 </section>
 </main>
 
-<style>
-footer{background:var(--dark);border-top:1px solid #2e2e2e;padding:clamp(30px,4vw,50px) 0 30px}
-footer .row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
-footer .ph{display:flex;gap:10px}
-footer .ph span{width:clamp(70px,9vw,120px);aspect-ratio:1.4;overflow:hidden;display:block}
-footer .ph img{width:100%;height:100%;object-fit:cover}
-footer b{font-weight:900;font-size:clamp(40px,9vw,120px);letter-spacing:-.06em;line-height:.8;display:block;margin-top:30px;color:#8d8d8d}
-</style>
 <footer>
  <div class="wrap">
-  <div class="row"><div class="ph"><span><img src="imgw/608928971_3_t.webp" alt="" loading="lazy" decoding="async"></span><span><img src="imgw/1298827011_3_t.webp" alt="" loading="lazy" decoding="async"></span><span><img src="imgw/708565422_3_t.webp" alt="" loading="lazy" decoding="async"></span></div><p class="tiny" style="margin:0;text-align:right">Магазин бренда на Wildberries<br><a href="https://www.wildberries.ru/catalog/0/search.aspx?search=BELLETTI" target="_blank" rel="noopener noreferrer">wildberries.ru ↗</a></p></div>
+  <div class="row"><div class="ph"><span><img src="imgw/608928971_3_t.webp" alt="" loading="lazy" decoding="async"></span><span><img src="imgw/1298827011_3_t.webp" alt="" loading="lazy" decoding="async"></span><span><img src="imgw/708565422_3_t.webp" alt="" loading="lazy" decoding="async"></span></div><p class="tiny foot-shop">Магазин бренда на Wildberries<br><a href="https://www.wildberries.ru/catalog/0/search.aspx?search=BELLETTI" target="_blank" rel="noopener noreferrer">wildberries.ru ↗</a></p></div>
   <b>BELLETTI</b>
-  <p class="tiny" style="margin:20px 0 0;color:#8a8a8a;display:flex;gap:8px 20px;flex-wrap:wrap"><span>© 2026 BELLETTI</span><span>ООО «Буде Раша»</span><a href="#privacy" id="plink">Политика обработки персональных данных</a><span>Не является публичной офертой</span><span>Сайт не устанавливает cookie</span></p>
+  <p class="tiny foot-meta"><span>© 2026 BELLETTI</span><span>ООО «Буде Раша»</span><a href="#privacy" id="plink">Политика обработки персональных данных</a><span>Не является публичной офертой</span><span>Сайт не устанавливает cookie</span></p>
  </div>
 </footer>
 
-<script>
-{
-const P=[
- {id:'216817466',s:'S',t:'S · синий, углы',n:'Чемодан размер S, ручная кладь, усиленные углы',d:'54 × 34 × 20 см, 2,2 кг. Подходит под ручную кладь большинства авиакомпаний.',c:'Синий / коричневый',col:['blue'],b:'hard',f:['corner','carry'],w:2.2,r:4.9,rc:2649,p:3915,o:15000,k:5},
- {id:'1298507436',s:'S',t:'S · молочный ABS',n:'Чемодан S, ручная кладь, ABS-пластик',d:'Размер чемодана 53 × 30 × 22 см, проходит в ручную кладь 55 × 40 × 20 см. Встроенный кодовый замок.',c:'Молочный / коричневый',col:['milk'],b:'hard',f:['carry','lock'],w:null,r:4.9,rc:3300,p:3978,o:15000,k:4},
- {id:'708565422',s:'M',t:'M · красный',n:'Чемодан размер M, средний, полипропилен',d:'66 × 45 × 24 см, 3,3 кг. Кодовый замок, водостойкий корпус.',c:'Красный',col:['red'],b:'hard',f:['lock'],w:3.3,r:4.8,rc:2218,p:3888,o:18000,k:4},
- {id:'1094978286',s:'M',t:'M · чёрный, углы',n:'Чемодан размер M, средний, усиленные углы',d:'64 × 44 × 25 см, 3,1 кг. Бамперы на всех четырёх углах.',c:'Чёрный / коричневый',col:['black'],b:'hard',f:['corner'],w:3.1,r:4.9,rc:1330,p:4698,o:18000,k:4},
- {id:'1298827011',s:'M',t:'M · бежевый',n:'Чемодан размер M, средний',d:'63 × 39 × 25 см, 3,2 кг. Карман на молнии и ремни внутри.',c:'Бежевый / коричневый',col:['beige'],b:'hard',f:[],w:3.2,r:4.9,rc:2116,p:5194,o:18000,k:4},
- {id:'608928971',s:'M',t:'M · тканевый',n:'Чемодан тканевый, размер M',d:'64 × 43 × 26 см, 2,8 кг. Прорезиненные колёса, усиленное дно и углы, кодовый замок.',c:'Чёрный',col:['black'],b:'soft',f:['lock','corner'],w:2.8,r:4.9,rc:576,p:6318,o:18000,k:4},
- {id:'216851006',s:'L',t:'L · синий, углы',n:'Чемодан размер L, большой, усиленные углы',d:'74 × 46 × 28 см, 4,1 кг. Для долгих поездок и семейного багажа.',c:'Синий / коричневый',col:['blue'],b:'hard',f:['corner'],w:4.1,r:4.9,rc:293,p:7128,o:22000,k:4}];
-const G=[
- {k:'s',t:'Размер',o:[['S','S — ручная кладь'],['M','M — средний'],['L','L — большой']],m:(p,v)=>p.s===v},
- {k:'b',t:'Корпус',o:[['hard','Жёсткий'],['soft','Тканевый']],m:(p,v)=>p.b===v},
- {k:'c',t:'Цвет',o:[['blue','Синий','#2b3170'],['milk','Молочный','#efe9dc'],['red','Красный','#b8392b'],['black','Чёрный','#111'],['beige','Бежевый','#bfb3a0']],m:(p,v)=>p.col.includes(v)},
- {k:'p',t:'Цена',o:[['a','до 4 000 ₽'],['b','4 000 – 5 000 ₽'],['c','от 5 000 ₽']],m:(p,v)=>v==='a'?p.p<4000:v==='b'?p.p>=4000&&p.p<=5000:p.p>5000},
- {k:'w',t:'Вес',o:[['a','до 3 кг'],['b','3–4 кг'],['c','больше 4 кг']],m:(p,v)=>p.w!=null&&(v==='a'?p.w<3:v==='b'?p.w>=3&&p.w<=4:p.w>4)},
- {k:'f',t:'Особенности',o:[['carry','Для ручной клади'],['corner','Усиленные углы'],['lock','Кодовый замок']],m:(p,v)=>p.f.includes(v)}];
-const fmt=n=>n.toLocaleString('ru-RU').replace(/\u00a0/g,' ');
-const SRC=k=>'imgw/'+k+'.webp';
-const $=q=>document.querySelector(q),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const im=(p,i)=>SRC(p.id+'_'+i),wb=id=>`https://www.wildberries.ru/catalog/${id}/detail.aspx`;
-const ring=$('#ring'),MOB=innerWidth<700;const items=MOB?P.map(p=>[p,1]):P.flatMap(p=>[[p,1],[p,2]]);
-ring.innerHTML=`<div class="floor"></div><div class="cyl" id="cyl">${items.map(([p,i])=>`<a href="#p${p.id}" aria-label="${p.n}" draggable="false"><img src="${im(p,i)}" alt="" draggable="false" decoding="async"><i class="dim"></i></a>`).join('')}</div>`;
-const cyl=$('#cyl'),N=items.length,faces=[...cyl.children];let ang=0,base=RM?0:-0.12,vel=base,drag=null,moved=0,R=0;
-const lay=()=>{const cw=Math.min(230,Math.max(140,innerWidth*.16));cyl.style.setProperty('--cw',cw+'px');R=(cw/2)/Math.tan(Math.PI/N)+20;faces.forEach((a,i)=>{a.dataset.a=i*360/N;a.style.transform=`rotateY(${i*360/N}deg) translateZ(${R}px)`})};
-lay();addEventListener('resize',lay);
-let ringOn=false;new IntersectionObserver(e=>{ringOn=e[0].isIntersecting;if(ringOn)requestAnimationFrame(spin)}).observe(ring);
-const dims=faces.map(a=>a.querySelector('.dim'));
-const spin=()=>{if(!ringOn)return;if(!drag){ang+=vel;vel+=(base-vel)*.035}cyl.style.transform=`translateZ(${-R}px) rotateX(-7deg) rotateY(${ang}deg)`;
- faces.forEach((a,i)=>{const d=Math.abs(((+a.dataset.a+ang)%360+540)%360-180);dims[i].style.opacity=Math.min(.72,d/180*.9)});requestAnimationFrame(spin)};
-ring.addEventListener('pointerdown',e=>{drag={x:e.clientX,a:ang};moved=0;ring.setPointerCapture(e.pointerId)});
-ring.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;moved=Math.max(moved,Math.abs(dx));const na=drag.a+dx*.25;vel=na-ang;ang=na});
-ring.addEventListener('pointerup',e=>{const was=drag;drag=null;if(was&&moved<6){ring.releasePointerCapture(e.pointerId);const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('a');if(el)document.querySelector(el.getAttribute('href'))?.scrollIntoView({behavior:RM?'auto':'smooth'})}});
-ring.addEventListener('click',e=>e.preventDefault());
-const grid=$('#grid');
-grid.innerHTML=P.map(p=>`<article class="card reveal" id="p${p.id}"><div class="gal"><div class="track" tabindex="0" aria-label="Фото: ${p.n}">${Array.from({length:p.k},(_,i)=>`<div class="slide"><img data-k="${p.id}_${i+1}" alt="${p.n}, фото ${i+1}" decoding="async" width="450" height="600"></div>`).join('')}</div>
- <button class="arr prev" type="button" aria-label="Предыдущее фото">←</button><button class="arr next" type="button" aria-label="Следующее фото">→</button>
- <span class="count tiny">1 / ${p.k}</span><div class="bar">${Array.from({length:p.k},(_,i)=>`<i data-i="${i}"></i>`).join('')}</div></div>
- <div class="info"><div class="tag tiny"><span>Размер ${p.s}</span><span>${p.b==='soft'?'Тканевый':'Жёсткий'}</span><span>${p.c}</span></div><h3>${p.t}</h3><p class="name">${p.n}</p><p class="desc">${p.d}</p>
- <div class="price"><b>${fmt(p.p)} ₽</b><s>${fmt(p.o)} ₽</s></div><p class="tiny" style="color:#9a9a9a">★ ${String(p.r).replace('.',',')} · ${fmt(p.rc)} оценок</p>
- <div class="go"><span class="tiny art" style="color:#8a8a8a">Арт. ${p.id}</span><a href="${wb(p.id)}" target="_blank" rel="noopener noreferrer">Открыть на WB ↗</a></div></div><span class="glare"></span></article>`).join('');
-const loadImg=img=>{if(!img.src&&img.dataset.k)img.src=SRC(img.dataset.k)};
-const lio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const imgs=e.target.querySelectorAll('img');loadImg(imgs[0]);setTimeout(()=>imgs.forEach(loadImg),600);lio.unobserve(e.target)}}),{rootMargin:'400px 0px'});
-for(const card of grid.children){lio.observe(card);const tr=card.querySelector('.track'),sl=[...tr.children],bars=[...card.querySelectorAll('.bar i')],cnt=card.querySelector('.count');
- const go=i=>{sl.forEach(s=>loadImg(s.firstElementChild));tr.scrollTo({left:clamp(i,0,sl.length-1)*tr.clientWidth,behavior:RM?'auto':'smooth'})};
- const cur=()=>Math.round(tr.scrollLeft/tr.clientWidth);
- let raf=0;const fx=()=>{raf=0;const pos=tr.scrollLeft/tr.clientWidth;if(!RM)sl.forEach((s,i)=>{const o=clamp(i-pos,-1,1),img=s.firstElementChild;if(Math.abs(i-pos)>1.2)return;img.style.transformOrigin=o>0?'0% 50%':'100% 50%';img.style.transform=o?`translateX(${o*-12}%) rotateY(${o*-62}deg) translateZ(${-Math.abs(o)*80}px) scale(${1-Math.abs(o)*.08})`:'';img.style.opacity=1-Math.abs(o)*.6});
-  bars.forEach((b,i)=>b.style.setProperty('--p',(clamp(pos-i+1,0,1)*100)+'%'));cnt.textContent=`${clamp(Math.round(pos),0,sl.length-1)+1} / ${sl.length}`};
- tr.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(fx)},{passive:true});tr.addEventListener('touchstart',()=>sl.forEach(s=>loadImg(s.firstElementChild)),{passive:true,once:true});fx();
- card.querySelector('.prev').onclick=()=>go(cur()-1);card.querySelector('.next').onclick=()=>go(cur()+1);
- bars.forEach((b,i)=>b.onclick=()=>go(i));
- tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});
- if(!RM&&matchMedia('(hover:hover)').matches){card.addEventListener('pointermove',e=>{if(card.dataset.rev!=='1')return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;card.style.transform=`perspective(1200px) rotateY(${(x-.5)*6}deg) rotateX(${(.5-y)*4}deg)`;card.style.setProperty('--gx',x*100+'%');card.style.setProperty('--gy',y*100+'%')});card.addEventListener('pointerleave',()=>{if(card.dataset.rev==='1')card.style.transform=''})}}
-const sel={};G.forEach(g=>sel[g.k]=new Set());
-const fg=$('#fgroups');
-fg.innerHTML=G.map(g=>`<div class="f"><h3>${g.t}</h3>${g.o.map(([v,t,c])=>`<label data-g="${g.k}" data-v="${v}"><input type="checkbox"><span></span>${c?`<i class="dot" style="background:${c}"></i>`:''}${t}<em></em></label>`).join('')}</div>`).join('');
-const weightPass=p=>{
- if(!sel.w.size)return true;
- if(p.w==null)return sel.w.size===G.find(g=>g.k==='w').o.length;
- return [...sel.w].some(v=>G.find(g=>g.k==='w').m(p,v));
-};
-const pass=(p,skip)=>G.every(g=>{
- if(g.k===skip||!sel[g.k].size)return true;
- if(g.k==='w')return weightPass(p);
- return [...sel[g.k]].some(v=>g.m(p,v));
-});
-const cards=Object.fromEntries([...grid.children].map(c=>[c.id.slice(1),c]));
-const apply=()=>{const list=P.filter(p=>pass(p));const so=$('#sort').value;
- const light=(a,b)=>{const aw=a.w==null?Infinity:a.w,bw=b.w==null?Infinity:b.w;return aw-bw||a.p-b.p};
- const ord=[...P].sort((a,b)=>so==='cheap'?a.p-b.p:so==='exp'?b.p-a.p:so==='rate'?b.r-a.r||b.rc-a.rc:so==='light'?light(a,b):b.rc-a.rc);
- ord.forEach(p=>{const c=cards[p.id];c.hidden=!list.includes(p);grid.appendChild(c)});
- $('#found').textContent=`Найдено: ${list.length} из ${P.length}`;$('#empty').hidden=list.length>0;
- fg.querySelectorAll('label').forEach(l=>{const g=G.find(x=>x.k===l.dataset.g),n=P.filter(p=>pass(p,g.k)&&g.m(p,l.dataset.v)).length;l.querySelector('em').textContent=n;l.classList.toggle('off',!n&&!l.querySelector('input').checked)});
- const tot=Object.values(sel).reduce((a,s)=>a+s.size,0);$('#fcount').textContent=tot?`· ${tot}`:'';
- document.querySelectorAll('.trip .chip').forEach(b=>b.setAttribute('aria-pressed',sel.s.size===1&&sel.s.has(b.dataset.trip)))};
-fg.addEventListener('change',e=>{const l=e.target.closest('label');const s=sel[l.dataset.g];e.target.checked?s.add(l.dataset.v):s.delete(l.dataset.v);apply()});
-const setSize=v=>{sel.s=new Set(v?[v]:[]);fg.querySelectorAll('label[data-g=s] input').forEach(i=>i.checked=sel.s.has(i.closest('label').dataset.v));apply()};
-document.querySelectorAll('.trip .chip').forEach(b=>b.onclick=()=>setSize(b.getAttribute('aria-pressed')==='true'?null:b.dataset.trip));
-const reset=()=>{G.forEach(g=>sel[g.k].clear());fg.querySelectorAll('input').forEach(i=>i.checked=false);apply()};
-$('#reset').onclick=reset;$('#reset2').onclick=reset;$('#sort').onchange=apply;
-document.querySelectorAll('.nav a[data-f]').forEach(a=>a.addEventListener('click',()=>setSize(a.dataset.f)));
-const side=$('#side'),shade=$('#shade'),openF=$('#openF');
-const sheet=o=>{side.classList.toggle('open',o);shade.classList.toggle('open',o);shade.hidden=!o;document.body.classList.toggle('lock',o);openF.setAttribute('aria-expanded',o?'true':'false');if(o)$('#closeF').focus()};
-openF.onclick=()=>sheet(true);$('#closeF').onclick=()=>sheet(false);shade.onclick=()=>sheet(false);
-addEventListener('keydown',e=>{if(e.key==='Escape'&&side.classList.contains('open')){sheet(false);openF.focus()}});
-apply();
-const hp=$('#heroPh'),stage=$('#stage'),word=$('.word.front');let px=0,py=0;
-const cut=()=>{const s=stage.getBoundingClientRect(),h=hp.getBoundingClientRect(),c=Math.max(0,(h.left-s.left)/s.width*100);word.style.setProperty('--cut',c.toFixed(2)+'%')};
-const place=()=>{hp.style.top=(parseFloat(getComputedStyle($('.word')).top)+$('.word').offsetHeight*.25)+'px'};place();addEventListener('resize',()=>{place();cut()});cut();
-if(!RM){addEventListener('pointermove',e=>{px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5},{passive:true});
- addEventListener('deviceorientation',e=>{if(e.gamma!=null){px=clamp(e.gamma/40,-.5,.5);py=clamp((e.beta-45)/60,-.5,.5)}},{passive:true});
- let heroOn=true;new IntersectionObserver(e=>{heroOn=e[0].isIntersecting;if(heroOn)requestAnimationFrame(loop)}).observe(stage);
- const loop=t=>{if(!heroOn)return;const k=t/1000,sy=scrollY;hp.style.transform=`translateY(${Math.sin(k*1.1)*8-sy*.12}px) rotateY(${px*30+Math.sin(k*.7)*6}deg) rotateX(${-py*14}deg) rotateZ(${Math.sin(k*.5)*1.5}deg)`;requestAnimationFrame(loop)}}
-const openP=()=>{if(location.hash==='#privacy'){const d=$('#privacyBox');d.open=true}};addEventListener('hashchange',openP);openP();$('#plink').addEventListener('click',()=>{$('#privacyBox').open=true});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.classList.contains('card'))e.target.dataset.rev='1';io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -8% 0px'});
-if(!RM)document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*0.07+'s';io.observe(el)});
-else document.querySelectorAll('.card').forEach(c=>{c.dataset.rev='1';c.classList.add('in')});
-}
-</script>
 </body>
 </html>
