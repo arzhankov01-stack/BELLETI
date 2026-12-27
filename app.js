@@ -2,16 +2,22 @@ document.documentElement.classList.add('js');
 document.addEventListener('DOMContentLoaded',()=>{
 const P=[
  {id:'216817466',s:'S',t:'S · синий, углы',n:'Чемодан размер S, ручная кладь, усиленные углы',d:'54 × 34 × 20 см, 2,2 кг. Подходит под ручную кладь большинства авиакомпаний.',c:'Синий / коричневый',col:['blue'],b:'hard',f:['corner','carry'],w:2.2,r:4.9,rc:2649,p:3915,o:15000,k:5},
- {id:'1298507436',s:'S',t:'S · молочный ABS',n:'Чемодан S, ручная кладь, ABS-пластик',d:'Размер чемодана 53 × 30 × 22 см, проходит в ручную кладь 55 × 40 × 20 см. Встроенный кодовый замок.',c:'Молочный / коричневый',col:['milk'],b:'hard',f:['carry','lock'],w:null,r:4.9,rc:3300,p:3978,o:15000,k:4},
+ {id:'1298507436',s:'S',t:'S · молочный ABS',n:'Чемодан S, ручная кладь, ABS-пластик',d:'53 × 30 × 22 см, 2,4 кг, 28,3 л. Проходит в ручную кладь 55 × 40 × 20 см. Встроенный кодовый замок.',c:'Молочный / коричневый',col:['milk'],b:'hard',f:['carry','lock'],w:2.4,r:4.9,rc:3300,p:3978,o:15000,k:4},
  {id:'708565422',s:'M',t:'M · красный',n:'Чемодан размер M, средний, полипропилен',d:'66 × 45 × 24 см, 3,3 кг. Кодовый замок, водостойкий корпус.',c:'Красный',col:['red'],b:'hard',f:['lock'],w:3.3,r:4.8,rc:2218,p:3888,o:18000,k:4},
  {id:'1094978286',s:'M',t:'M · чёрный, углы',n:'Чемодан размер M, средний, усиленные углы',d:'64 × 44 × 25 см, 3,1 кг. Бамперы на всех четырёх углах.',c:'Чёрный / коричневый',col:['black'],b:'hard',f:['corner'],w:3.1,r:4.9,rc:1330,p:4698,o:18000,k:4},
  {id:'1298827011',s:'M',t:'M · бежевый',n:'Чемодан размер M, средний',d:'63 × 39 × 25 см, 3,2 кг. Карман на молнии и ремни внутри.',c:'Бежевый / коричневый',col:['beige'],b:'hard',f:[],w:3.2,r:4.9,rc:2116,p:5194,o:18000,k:4},
  {id:'608928971',s:'M',t:'M · тканевый',n:'Чемодан тканевый, размер M',d:'64 × 43 × 26 см, 2,8 кг. Прорезиненные колёса, усиленное дно и углы, кодовый замок.',c:'Чёрный',col:['black'],b:'soft',f:['lock','corner'],w:2.8,r:4.9,rc:576,p:6318,o:18000,k:4},
- {id:'216851006',s:'L',t:'L · синий, углы',n:'Чемодан размер L, большой, усиленные углы',d:'74 × 46 × 28 см, 4,1 кг. Для долгих поездок и семейного багажа.',c:'Синий / коричневый',col:['blue'],b:'hard',f:['corner'],w:4.1,r:4.9,rc:293,p:7128,o:22000,k:4}];
+ {id:'216851006',s:'L',t:'L · синий, углы',n:'Чемодан размер L, большой, усиленные углы',d:'74 × 46 × 28 см, 4,1 кг. Для долгих поездок и семейного багажа.',c:'Синий / коричневый',col:['blue'],b:'hard',f:['corner'],w:4.1,r:4.9,rc:293,p:7128,o:22000,k:4},
+ {id:'890998794',s:'S',sz:'XS',t:'XS · чёрный',n:'Чемодан на колесах ручная кладь XS 40×30×20',d:'45 × 30 × 20 см, 2,2 кг, 24 л. ABS-пластик, съёмные колёса, ручная кладь.',c:'Чёрный / коричневый',col:['black'],b:'hard',f:['carry'],w:2.2,r:4.9,rc:3238,p:3715,o:null,k:4},
+ {id:'890951713',s:'S',t:'S · чёрный, расширение',n:'Чемодан на колесах размер S ручная кладь с расширением',d:'53 × 30 × 22 см, 2,4 кг, 35 л. ABS-пластик, с расширением, ручная кладь.',c:'Чёрный / коричневый',col:['black'],b:'hard',f:['carry'],w:2.4,r:4.9,rc:null,p:4659,o:null,k:4},
+ {id:'59491907',s:'S',t:'S · фиолетовый',n:'Чемодан на колесах размер S ручная кладь полипропилен',d:'55 × 39 × 20 см, 2,5 кг, 33,7 л. Полипропилен, выдвижная ручка, ручная кладь.',c:'Жёлтый / фиолетовый',col:['yellow','purple'],b:'hard',f:['carry'],w:2.5,r:4.8,rc:null,p:5304,o:null,k:4},
+ {id:'216861309',s:'S',t:'S · зелёный',n:'Чемодан на колесах S, ручная кладь 55×40×20',d:'55 × 35 × 20 см, 2,5 кг, 33,6 л. ABS-пластик и металл, ручная кладь.',c:'Зелёный / красный',col:['green','red'],b:'hard',f:['carry'],w:2.5,r:4.9,rc:null,p:7356,o:null,k:4},
+ {id:'549987894',s:'M',t:'M · синий',n:'Чемодан на колесах размер M средний',d:'63 × 39 × 25 см, 3,2 кг, 47,5 л. ABS-пластик, 2 отделения.',c:'Синий / коричневый',col:['blue'],b:'hard',f:[],w:3.2,r:4.9,rc:null,p:8570,o:null,k:4},
+ {id:'418096971',s:'L',t:'L · голубой, углы',n:'Чемодан на колесах размер L большой усиленные углы',d:'78 × 51 × 29 см, 4,5 кг, 105 л. PC-поликарбонат и ABS-пластик, усиленные углы, TSA-замок, выдвижная ручка.',c:'Голубой / жёлтый',col:['sky','yellow'],b:'hard',f:['corner','lock'],w:4.5,r:4.8,rc:null,p:4812,o:null,k:4}];
 const G=[
  {k:'s',t:'Размер',o:[['S','S — ручная кладь'],['M','M — средний'],['L','L — большой']],m:(p,v)=>p.s===v},
  {k:'b',t:'Корпус',o:[['hard','Жёсткий'],['soft','Тканевый']],m:(p,v)=>p.b===v},
- {k:'c',t:'Цвет',o:[['blue','Синий','blue'],['milk','Молочный','milk'],['red','Красный','red'],['black','Чёрный','black'],['beige','Бежевый','beige']],m:(p,v)=>p.col.includes(v)},
+ {k:'c',t:'Цвет',o:[['blue','Синий','blue'],['milk','Молочный','milk'],['red','Красный','red'],['black','Чёрный','black'],['beige','Бежевый','beige'],['yellow','Жёлтый','yellow'],['purple','Фиолетовый','purple'],['green','Зелёный','green'],['sky','Голубой','sky']],m:(p,v)=>p.col.includes(v)},
  {k:'p',t:'Цена',o:[['a','до 4 000 ₽'],['b','4 000 – 5 000 ₽'],['c','от 5 000 ₽']],m:(p,v)=>v==='a'?p.p<4000:v==='b'?p.p>=4000&&p.p<=5000:p.p>5000},
  {k:'w',t:'Вес',o:[['a','до 3 кг'],['b','3–4 кг'],['c','больше 4 кг']],m:(p,v)=>p.w!=null&&(v==='a'?p.w<3:v==='b'?p.w>=3&&p.w<=4:p.w>4)},
  {k:'f',t:'Особенности',o:[['carry','Для ручной клади'],['corner','Усиленные углы'],['lock','Кодовый замок']],m:(p,v)=>p.f.includes(v)}];
@@ -63,17 +69,20 @@ for(const p of P){
   bar
  ]);
  const tags=el('div',{class:'tag tiny'},[
-  el('span',{text:'Размер '+p.s}),
+  el('span',{text:'Размер '+(p.sz||p.s)}),
   el('span',{text:p.b==='soft'?'Тканевый':'Жёсткий'}),
   el('span',{text:p.c})
  ]);
+ const priceKids=[el('b',{text:fmt(p.p)+' ₽'})];
+ if(p.o!=null)priceKids.push(el('s',{text:fmt(p.o)+' ₽'}));
+ const rateText='★ '+String(p.r).replace('.',',')+(p.rc==null?'':' · '+fmt(p.rc)+' оценок');
  const info=el('div',{class:'info'},[
   tags,
   el('h3',{text:p.t}),
   el('p',{class:'name',text:p.n}),
   el('p',{class:'desc',text:p.d}),
-  el('div',{class:'price'},[el('b',{text:fmt(p.p)+' ₽'}),el('s',{text:fmt(p.o)+' ₽'})]),
-  el('p',{class:'tiny rate',text:'★ '+String(p.r).replace('.',',')+' · '+fmt(p.rc)+' оценок'}),
+  el('div',{class:'price'},priceKids),
+  el('p',{class:'tiny rate',text:rateText}),
   el('div',{class:'go'},[
    el('span',{class:'tiny art',text:'Арт. '+id}),
    el('a',{href:wb(id),target:'_blank',rel:'noopener noreferrer',text:'Открыть на WB ↗'})
@@ -121,7 +130,8 @@ const pass=(p,skip)=>G.every(g=>{
 const cards=Object.fromEntries([...grid.children].map(c=>[c.id.slice(1),c]));
 const apply=()=>{const list=P.filter(p=>pass(p));const so=$('#sort').value;
  const light=(a,b)=>{const aw=a.w==null?Infinity:a.w,bw=b.w==null?Infinity:b.w;return aw-bw||a.p-b.p};
- const ord=[...P].sort((a,b)=>so==='cheap'?a.p-b.p:so==='exp'?b.p-a.p:so==='rate'?b.r-a.r||b.rc-a.rc:so==='light'?light(a,b):b.rc-a.rc);
+ const rc=p=>p.rc==null?0:p.rc;
+ const ord=[...P].sort((a,b)=>so==='cheap'?a.p-b.p:so==='exp'?b.p-a.p:so==='rate'?b.r-a.r||rc(b)-rc(a):so==='light'?light(a,b):rc(b)-rc(a));
  ord.forEach(p=>{const c=cards[p.id];c.hidden=!list.includes(p);grid.appendChild(c)});
  $('#found').textContent=`Найдено: ${list.length} из ${P.length}`;$('#empty').hidden=list.length>0;
  fg.querySelectorAll('label').forEach(l=>{const g=G.find(x=>x.k===l.dataset.g),n=P.filter(p=>pass(p,g.k)&&g.m(p,l.dataset.v)).length;l.querySelector('em').textContent=n;l.classList.toggle('off',!n&&!l.querySelector('input').checked)});

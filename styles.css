@@ -223,4 +223,8 @@ footer b{font-weight:900;font-size:clamp(40px,9vw,120px);letter-spacing:-.06em;l
 .dot-red{background:#b8392b}
 .dot-black{background:#111}
 .dot-beige{background:#bfb3a0}
+.dot-yellow{background:#e0c04a}
+.dot-purple{background:#6b3fa0}
+.dot-green{background:#2f8a4e}
+.dot-sky{background:#6aa7d8}
 .gal>img{width:100%;aspect-ratio:3/4;object-fit:cover}
